@@ -27,10 +27,10 @@
    },
    "content_scripts": [ {
       "css": [ "css/script.css" ],
-      "js": [ "js/script.js" ],
+      "js": [ "js/popup.js" ],
       "matches": [ "https://www.pixiv.net/*" ]
    }, {
-      "js": [ "js/shortcuts.js" ],
+      "js": [ "js/change-thumbnails.js" ],
       "matches": [ "https://www.pixiv.net/*" ]
    } ],
    "description": "pixivのイラスト・マンガ・小説を、ページ移動せずにポップアップで表示する拡張機能です。",
