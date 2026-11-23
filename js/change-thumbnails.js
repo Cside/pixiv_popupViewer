@@ -61,7 +61,7 @@ window.setInterval(updateBookmarkedArtworksPage, 500);
 updateBookmarkedArtworksPage();
 
 document.addEventListener("keydown", event => {
-    if (event.key.toLowerCase() === "s" && event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey && !event.repeat && !event.isComposing && /^\/(?:tags\/|users\/|search)/.test(location.pathname)) {
+    if (event.key.toLowerCase() === "s" && event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey && !event.repeat && !event.isComposing) {
         event.preventDefault();
         document.querySelectorAll("img").forEach(img => {
             if (!img.src.includes("1200")) return;
