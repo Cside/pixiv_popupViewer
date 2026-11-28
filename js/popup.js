@@ -151,6 +151,8 @@ window.onload = async () => {
         try {
             if (!workId) throw new Error(`作品 ID を取得できません: ${aTag.href}`);
 
+            // TODO: 機械的に置換できるかも？
+             //     まぁpixiv側でURLの仕様変更したらデグレするというデメリットがあるが。。
             const response = await fetch(`https://www.pixiv.net/ajax/illust/${workId}?lang=ja`, {
                 signal: activeImageRequest.signal
             });

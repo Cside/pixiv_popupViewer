@@ -3,11 +3,22 @@ function isArtworkUrl(url = location.href) {
     return /^\/artworks\/[^/]+\/?$/.test(pathname);
 }
 
+function isDashboardWorksUrl(url = location.href) {
+    const pathname = new URL(url).pathname;
+    return /^\/dashboard\/works\/?$/.test(pathname);
+}
+
+/* TODO: テストケースほしい。。 */
 function fitImageToPopup(img) {
-    const src = img.src
-        .replace(/\/c\/[^/]+\//, "/c/240x480/")
-        .replace(/(square|custom)1200/, "master1200")
-        .replace("custom-thumb", "img-master");
+    const src = isDashboardWorksUrl()
+        ? img.src
+            .replace(/\/c\/[^/]+\//, "/c/250x250_80_a2/")
+            .replace(/(square|master)1200/, "custom1200")
+            .replace("img-master", "custom-thumb")
+        : img.src
+            .replace(/\/c\/[^/]+\//, "/c/240x480/")
+            .replace(/(square|custom)1200/, "master1200")
+            .replace("custom-thumb", "img-master");
     if (img.src !== src) img.src = src;
     img.style.objectFit = "contain";
     img.style.objectPosition = "center center";
@@ -22,8 +33,12 @@ function fitImagesWithin(node) {
 const bookmarkedArtworksUrl = "https://www.pixiv.net/users/1770520/bookmarks/artworks";
 let onBookmarkedArtworksPage = false;
 
+function shouldObserveThumbnailImages() {
+    return location.href.startsWith(bookmarkedArtworksUrl) || isDashboardWorksUrl();
+}
+
 const imageObserver = new MutationObserver(mutations => {
-    if (!location.href.startsWith(bookmarkedArtworksUrl)) {
+    if (!shouldObserveThumbnailImages()) {
         updateBookmarkedArtworksPage();
         return;
     }
@@ -38,7 +53,7 @@ const imageObserver = new MutationObserver(mutations => {
 });
 
 function updateBookmarkedArtworksPage() {
-    const shouldObserve = location.href.startsWith(bookmarkedArtworksUrl);
+    const shouldObserve = shouldObserveThumbnailImages();
     if (shouldObserve === onBookmarkedArtworksPage) return;
 
     onBookmarkedArtworksPage = shouldObserve;
