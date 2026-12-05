@@ -266,7 +266,7 @@ window.onload = async () => {
             return;
         }
 
-        aTags = Array.from(document.querySelectorAll('a[href^="/artworks/"]'));
+        aTags = Array.from(document.querySelectorAll('a[href^="/artworks/"][data-ga4-label="thumbnail_link"]'));
 
         aTags.forEach(element => {
             addPopupSearchButton(element);
